@@ -1,4 +1,4 @@
-## AstalLua Wiki!  
+<h3 align="center">✨ AstalLua Wiki! ✨</h3>
 
 - [Installation](./Installation)
   - [Arch Linux](./Installation#arch-linux)
