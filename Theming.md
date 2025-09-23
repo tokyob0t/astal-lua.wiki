@@ -92,12 +92,12 @@ App:start {
 }
 ```
 
-This snippet compiles your SCSS to CSS and automatically applies it to the Gtk app, using the async api
+This snippet compiles your SCSS to CSS and automatically applies it to the Gtk app, using the [async](https://github.com/tokyob0t/astal-lua/wiki/Async-Await#async) api
 
 ```lua
+local astal = require('astal')
 local App = require('astal.gtk4.app')
-local async_exec = require('astal.process').async_exec
-local monitor_file = require('astal.file').monitor_file
+local async_exec, monitor_file = require('astal.process').async_exec, require('astal.file').monitor_file
 
 local HOME = os.getenv('HOME')
 local CONFIG = HOME .. '/.config/astal'
@@ -108,7 +108,7 @@ local styles_dir = CONFIG .. '/scss'
 local styles_cache = CACHE .. '/styles.css'
 
 return async(function()
-    local function compile()
+    local compile = function()
         local _, stderr = async_exec { 'sass', styles, styles_cache }
         if stderr then
             io.stdout:write(stderr .. '\n')
@@ -118,11 +118,11 @@ return async(function()
         return true
     end
 
-    local function apply()
+    local apply = function()
         if compile() then App:apply_css(styles_cache, true) end
     end
 
-    local function watch(path, recursive)
+    local watch = function(path, recursive)
         monitor_file(path, recursive, function(_, event)
             if event == 'CHANGES_DONE_HINT' then apply() end
         end)
