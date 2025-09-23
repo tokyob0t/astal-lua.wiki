@@ -4,7 +4,7 @@
   - [Arch Linux](./Installation#arch-linux)
   - [From source](./Installation#from-source)
 - [Gtk3](./Gtk3)
-  - [Importing Application Instance](./Gtk3#getting-started)
+  - [Getting started](./Gtk3#getting-started)
   - [Root of every shell component: Window](./Gtk3#root-of-every-shell-component-window)
   - [Creating and nesting widgets](./Gtk3#creating-and-nesting-widgets)
   - [Widget signal handlers](./Gtk3#widget-signal-handlers)
