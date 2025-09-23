@@ -46,7 +46,7 @@ App:start {
 ```
 ```bash
 astal-lua request ping
-# pong
+# pong!
 ```
 
 ## Toggling Windows by their name 
