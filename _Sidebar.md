@@ -17,3 +17,7 @@
   - [Apply Stylesheets at Runtime](./Theming#apply-stylesheets-at-runtime)
   - [Inspector](./Theming#inspector)
   - [Using SCSS](./Theming#using-scss)
+- [CLI and App](./CLI-and-App)
+  - [Entry point](./CLI-and-App#entry-point)
+  - [Messaging from CLI](./CLI-and-App#messaging-from-cli)
+  - [Toggling Windows by their name](./CLI-and-App#toggling-windows-by-their-name)
