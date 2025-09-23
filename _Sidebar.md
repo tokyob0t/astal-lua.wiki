@@ -21,7 +21,7 @@
   - [Entry point](./CLI-and-App#entry-point)
   - [Messaging from CLI](./CLI-and-App#messaging-from-cli)
   - [Toggling Windows by their name](./CLI-and-App#toggling-windows-by-their-name)
-- [Async-Await](./Async-Await)
+- [Async/Await](./Async-Await)
   - [Async](./Async-Await#async)
   - [Callback-style async function](./Async-Await#callback-style-async-function)
   - [Await](./Async-Await#await)
