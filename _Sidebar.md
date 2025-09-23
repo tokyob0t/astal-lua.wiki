@@ -1,4 +1,4 @@
-# AstalLua Wiki!  
+## AstalLua Wiki!  
 
 - [Installation](./Installation)
   - [Arch Linux](./Installation#arch-linux)
