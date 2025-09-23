@@ -1,10 +1,10 @@
-### Arch Linux
+## Arch Linux
 
 ```bash
 paru -S libastal-git libastal-4-git gtk3 gtk4 libastal-lua-git
 ```
 
-### From source
+## From source
 
 1. Install the required dependencies on your system:
 
