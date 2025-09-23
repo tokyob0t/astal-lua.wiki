@@ -1,8 +1,8 @@
 ## Getting Started
 
-Importing the singleton [AstalLua.ApplicationGtk3](https://github.com/tokyob0t/astal-lua/blob/main/astal/gtk3/app.lua) instance.
+Start by importing the singleton [AstalLua.ApplicationGtk3](https://github.com/tokyob0t/astal-lua/blob/main/astal/gtk3/app.lua) instance.
 
-`init.lua`
+###### init.lua
 ```lua
 local App = require('astal.gtk3.app')
 
@@ -19,7 +19,7 @@ Then run `astal-lua` in the terminal, and that's it! Now you have an Astal insta
 
 Astal apps are composed of widgets. A widget is a piece of UI that has its own logic and style. A widget can be as small as a button or an entire bar. The top level widget is always a [Window](https://aylur.github.io/libastal/astal3/class.Window.html) which will hold all widgets.
 
-`widget/Bar.lua`
+###### widget/Bar.lua
 ```lua
 local Widget = require('astal.gtk3.widget')
 
@@ -35,7 +35,7 @@ return function(monitor)
 end
 ```
 
-`init.lua`
+###### init.lua
 ```lua
 local App = require('astal.gtk3.app')
 local Bar = require('widget.Bar')
@@ -51,7 +51,7 @@ App:start {
 ## Creating and nesting widgets 
 Widgets are simply Lua functions that return Gtk widgets, you can nest widgets by passing them as arguments to the table in the function.
 
-`widget/MyButton.lua`
+###### widget/MyButton.lua
 ```lua
 local Widget = require('astal.gtk3.widget')
 
@@ -73,7 +73,7 @@ end
 
 Now, you should be able to nest it into another widgets.
 
-`widget/Bar.lua`
+###### widget/Bar.lua
 ```lua
  local MyButton = require('widget.MyButton')
 
