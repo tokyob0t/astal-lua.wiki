@@ -52,7 +52,7 @@ end
 ```
 
 > [!WARNING]
-> Calling an `async_` function outside an async-enabled context will not work.
+> Calling an `async_name` function outside an async-enabled context will not work.
 
 
 ## Await
