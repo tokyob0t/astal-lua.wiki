@@ -23,5 +23,9 @@ cd astal-lua
 3. Build:
 
 ```bash
-sudo luarocks make
+sudo luarocks --lua-version=5.4 make
 ```
+
+> [!TIP]
+> It should be possible to use **GTK** with any version of **Lua** where **lgi** is available;
+> **personally, I highly recommend using LuaJIT, as it provides better performance and ffi support**
