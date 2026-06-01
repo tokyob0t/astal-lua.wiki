@@ -1,3 +1,10 @@
+## LuaRocks 
+
+```bash
+luarocks install astal
+```
+
+
 ## Arch Linux
 
 ```bash
