@@ -23,9 +23,10 @@ Astal apps are composed of widgets. A widget is a piece of UI that has its own l
 ```lua
 local Widget = require('astal.gtk3.widget')
 
-return function(monitor)
+---@param args { gdkmonitor: Gdk.Monitor }
+return function(args)
     return Widget.Window {
-        monitor = monitor,
+        gdkmonitor = args.gdkmonitor,
         anchor = { 'TOP', 'LEFT', 'RIGHT' },
         exclusivity = 'EXCLUSIVE',
         Widget.Label {
@@ -42,8 +43,11 @@ local Bar = require('widget.Bar')
 
 App:start {
     main = function()
-        Bar(0)
-        Bar(1) -- instantiate for each monitor
+        for _, gdkmonitor in ipairs(App.monitors) do
+            Bar {
+                gdkmonitor = gdkmonitor,
+            }
+        end
     end,
 }
 ```
