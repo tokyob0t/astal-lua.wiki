@@ -25,3 +25,4 @@
   - [Async](./Async-Await#async)
   - [Callback-style async function](./Async-Await#callback-style-async-function)
   - [Await](./Async-Await#await)
+- [Fennel](./Fennel)
