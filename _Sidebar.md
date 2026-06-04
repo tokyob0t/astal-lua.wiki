@@ -26,3 +26,6 @@
   - [Callback-style async function](./Async-Await#callback-style-async-function)
   - [Await](./Async-Await#await)
 - [Fennel](./Fennel)
+  - [Fennel](./Fennel#children)
+  - [Fennel](./Fennel#properties)
+  - [Fennel](./Fennel#macros)
