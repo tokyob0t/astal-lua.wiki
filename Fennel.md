@@ -3,7 +3,7 @@
 Since Astal-Lua works the same in Fennel, this guide focuses on the syntax differences and common patterns used when translating examples from the documentation.
 
 
-## Children
+## Childrens
 
 When instantiating child widgets, Lua allows mixing key-value pairs and array values within the same table. However, in Fennel, tables cannot contain both map and array entries in the same literal. To avoid manually specifying numeric indices, child widgets can be passed directly as constructor arguments.
 
