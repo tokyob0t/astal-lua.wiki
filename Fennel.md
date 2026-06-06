@@ -10,7 +10,7 @@ When instantiating child widgets, Lua allows mixing key-value pairs and array va
 ```fennel
 (fn Bar [{: gdkmonitor}]
   (let [{: Window : CenterBox : Label} Widget]
-    (Window {:gdkmonitor gdkmonitor
+    (Window {: gdkmonitor
              :anchor [:TOP :LEFT :RIGHT]
              :exclusivity :EXCLUSIVE}
             (CenterBox (Label {:label "left label"})
