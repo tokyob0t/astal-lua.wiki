@@ -4,8 +4,6 @@ Some properties, methods, and attributes of `GObject.Object`s are overridden to 
 
 ## Gio.Menu and Gio.MenuItem
 
-### Before
-
 ```lua
 local button = Gtk.MenuButton()
 local menu = Gio.Menu()
@@ -25,8 +23,6 @@ menu:append_item(submenu_item)
 button:set_menu_model(menu)
 ```
 
-### After
-
 ```lua
 local menubutton = MenuButton {
     Gio.Menu {
@@ -34,11 +30,39 @@ local menubutton = MenuButton {
         Gio.MenuItem {
             label = 'submenu',
 
-            -- Same as:
+            -- Shorthand for:
             -- submenu = Gio.Menu { ... }
-
             Gio.Menu {},
         },
     },
 }
+```
+
+
+## GLib.Variant
+
+A convenience `:decode()` method is provided for converting a `GLib.Variant` into native Lua values.
+```lua
+local variant = GLib.Variant(
+    '(a{o(oayays)})',
+    {
+        {
+            ['/path/to/object1'] = {
+                '/path/to/object2',
+                'bytestring1',
+                'bytestring2',
+                'string',
+            },
+        },
+    }
+)
+```
+```lua
+local bytestring2 = tuple
+    :get_child_value(0)
+    :get_child_value(0)
+    :get_child_value(1)
+    :get_child_value(2).value
+
+local bytestring2 = tuple:decode()[1]['/path/to/object1'][3]
 ```
