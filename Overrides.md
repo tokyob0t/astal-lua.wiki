@@ -2,7 +2,7 @@
 
 Some properties, methods, and attributes of `GObject.Object`s are overridden to make declarative UI construction easier and reduce boilerplate.
 
-## Gio.Menu and Gio.MenuItem
+## Gio.Menu
 
 ```lua
 local button = Gtk.MenuButton()
@@ -38,6 +38,37 @@ local menubutton = MenuButton {
 }
 ```
 
+## Gio.SimpleActionGroup
+
+`Gio.Action`s can be added directly to a `Gio.SimpleActionGroup`.
+
+```lua
+local action_group = Gio.SimpleActionGroup()
+
+local action = Gio.SimpleAction {
+    name = 'hello',
+}
+
+action_group:insert(action)
+```
+
+```lua
+local action_group = Gio.SimpleActionGroup {
+    Gio.SimpleAction {
+        name = 'hello',
+        on_activate = function()
+            print('Hello!')
+        end,
+    },
+    --- Gio.ActionEntrys are also supported.
+    Gio.ActionEntry {
+        name = 'hello',
+        activate = function()
+            print('Hello!')
+        end,
+    },
+}
+```
 
 ## GLib.Variant
 
