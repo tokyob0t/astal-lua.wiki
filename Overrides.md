@@ -7,6 +7,7 @@ Some properties, methods, and attributes of `GObject.Object`s are overridden to 
 ### Before
 
 ```lua
+local button = Gtk.MenuButton()
 local menu = Gio.Menu()
 
 local item = Gio.MenuItem()
@@ -21,23 +22,23 @@ submenu_item:set_submenu(submenu)
 
 menu:append_item(item)
 menu:append_item(submenu_item)
+button:set_menu_model(menu)
 ```
 
 ### After
 
 ```lua
-local menu = Gio.Menu {
-    Gio.MenuItem {
-        label = 'option 1',
-        action = 'action()',
-    },
-    Gio.MenuItem {
-        label = 'submenu',
+local menubutton = MenuButton {
+    Gio.Menu {
+        Gio.MenuItem { label = 'option 1', action = 'action()' },
+        Gio.MenuItem {
+            label = 'submenu',
 
-        -- Same as:
-        -- submenu = Gio.Menu { ... }
+            -- Same as:
+            -- submenu = Gio.Menu { ... }
 
-        Gio.Menu {},
+            Gio.Menu {},
+        },
     },
 }
 ```
