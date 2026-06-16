@@ -3,7 +3,7 @@
 - [Installation](./Installation)
   - [Arch Linux](./Installation#arch-linux)
   - [From source](./Installation#from-source)
-- [Gtk3](./Gtk3)
+- [First Widgets](./First-Widgets)
   - [Getting started](./Gtk3#getting-started)
   - [Root of every shell component: Window](./Gtk3#root-of-every-shell-component-window)
   - [Creating and nesting widgets](./Gtk3#creating-and-nesting-widgets)
