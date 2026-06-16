@@ -1,4 +1,4 @@
-`App` is a singleton instance of an [AstalLua.Application](https://github.com/tokyob0t/astal-lua/blob/main/astal/gtk3/app.lua).
+`App` is a singleton instance of an [AstalLua.Application](https://github.com/tokyob0t/astal-lua/blob/main/astal/application.lua).
 
 Depending on gtk version require paths will differ
 
@@ -44,8 +44,15 @@ App:start {
     end,
 }
 ```
+
 ```bash
 astal-lua request ping
+# pong!
+
+gdbus call --session \
+    --dest io.Astal.lua \ 
+    --object-path /io/Astal/Application \
+    --method io.Astal.Application.Request "['ping']"
 # pong!
 ```
 
@@ -76,4 +83,11 @@ end
 ```
 ```bash
 astal-lua request -t Bar
+
+# or
+
+gdbus call --session \
+    --dest io.Astal.lua \
+    --object-path /io/Astal/Application \
+    --method io.Astal.Application.ToggleWindow 'Bar'
 ```
