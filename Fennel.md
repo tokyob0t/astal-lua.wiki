@@ -44,7 +44,7 @@ Fennel also has fewer restrictions on special characters, which allows the use o
                (v:poll 1000 #(os.time)))
         $date (let [b (bind time)]
                 (b:as #(os.date clock-format $)))]
-    (Label {:label $date :css-classes [:clock-label] :on_destroy #(time:drop)})))
+    (Label {:label $date :class-name :clock-label :on_destroy #(time:drop)})))
 ```
 
 ```lua
@@ -59,7 +59,7 @@ local function Clock(args)
 
     return Widget.Label {
         label = date,
-        css_classes = { 'clock-label' },
+        class_name = 'clock-label',
         on_destroy = function()
             time:drop()
         end,
