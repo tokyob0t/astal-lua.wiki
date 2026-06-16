@@ -101,3 +101,27 @@ end
 >     local result = async_fn() -- ✅ Correct
 > end)
 > ```
+  
+> [!TIP]
+> Some libraries expose asynchronous methods through corresponding `_finish` functions. Even if a method does not have an `_async` suffix, you
+> can inspect it to determine whether it can be used from async-enabled functions.
+>
+> A quick way to check is:
+>
+> ```lua
+> print(MyClass.my_function)
+> ```
+>
+> If a matching `*_finish` method exists internally, the function may support asynchronous invocation patterns.
+
+```lua
+local Pam = lgi.require("AstalAuth").Pam
+
+print(Pam.authenticate)       -- valid method
+print(Pam.async_authenticate) -- valid async method
+
+-- Pam.authenticate_finish also exists internally
+-- which indicates async support through the Gio.Async pattern.
+```
+
+This is particularly useful when working with GObject-based libraries, where asynchronous APIs are often implemented as `method() + method_finish()` pairs, even when the public API naming does not strictly follow a `*_async` convention.
