@@ -1,10 +1,12 @@
 ## Getting Started
 
-Start by importing the singleton [AstalLua.ApplicationGtk3](https://github.com/tokyob0t/astal-lua/blob/main/astal/gtk3/app.lua) instance.
+Start by importing the singleton AstalLua.Application instance.
 
 ###### init.lua
 ```lua
 local App = require('astal.gtk3.app')
+-- Or using Gtk4 if you prefer
+local App = require('astal.gtk4.app')
 
 App:start {
     main = function()
@@ -17,11 +19,11 @@ Then run `astal-lua` in the terminal, and that's it! Now you have an Astal insta
 
 ## Root of every shell component: Window 
 
-Astal apps are composed of widgets. A widget is a piece of UI that has its own logic and style. A widget can be as small as a button or an entire bar. The top level widget is always a [Window](https://aylur.github.io/libastal/astal3/class.Window.html) which will hold all widgets.
+Astal apps are composed of widgets. A widget is a piece of UI that has its own logic and style. A widget can be as small as a button or an entire bar. The top level widget is always a [Window](https://aylur.github.io/libastal/astal4/class.Window.html) which will hold all widgets.
 
 ###### widget/Bar.lua
 ```lua
-local Widget = require('astal.gtk3.widget')
+local Widget = require('astal.gtk4.widget')
 
 ---@param args { gdkmonitor: Gdk.Monitor }
 return function(args)
@@ -38,7 +40,7 @@ end
 
 ###### init.lua
 ```lua
-local App = require('astal.gtk3.app')
+local App = require('astal.gtk4.app')
 local Bar = require('widget.Bar')
 
 App:start {
@@ -57,14 +59,14 @@ Widgets are simply Lua functions that return Gtk widgets, you can nest widgets b
 
 ###### widget/MyButton.lua
 ```lua
-local Widget = require('astal.gtk3.widget')
+local Widget = require('astal.gtk4.widget')
 
 return function(text)
     return Widget.Button {
-        on_click_release = function(_, event)
-            if event.button == 'PRIMARY' then
+        on_button_pressed = function(_, button)
+            if button == Gdk.BUTTON_PRIMARY then
                 print('Left click')
-            elseif event.button == 'SECONDARY' then
+            elseif button == Gdk.BUTTON_SECONDARY then
                 print('Right click')
             end
         end,
@@ -99,18 +101,19 @@ Now, you should be able to nest it into another widgets.
 
 ## Widget signal handlers 
 
-You can respond to events by declaring event handler functions inside your widget:
+You can handle events by defining signal handlers directly in your widgets.  
+Any key prefixed with `on_*` will connect to the corresponding signal, while keys prefixed with `on_notify_*` will be connected to property changes:
 
 ```lua
 local function MyButton()
     return Widget.Button {
-        on_click_release = function(_, event) print(event.button) end,
+        on_button_press = function(_, ...) print(...) end,
+        on_notify_label = function(_, value) print("label changed:", value) end,
     }
 end
-```
 
 > [!NOTE]  
-> Keys prefixed with `on_` will connect to a `signal` of the widget. Refer to the [Gtk](https://docs.gtk.org/gtk3/index.html) and [Astal](https://aylur.github.io/libastal/astal3/index.html) docs to have a full list of them.
+> Keys prefixed with `on_` will connect to a `signal` of the widget. Refer to the [Gtk](https://docs.gtk.org/gtk4/class.Widget.html#signals) and [Astal](https://aylur.github.io/libastal/astal4/index.html) docs to have a full list of them.
 
 ## State management 
 
@@ -123,7 +126,7 @@ Here is an example of a Counter widget that uses a Variable as its state
 ```lua
 local astal = require('astal')
 local bind, Variable = astal.bind, astal.Variable
-local Widget = require('astal.gtk3.widget')
+local Widget = require('astal.gtk4.widget')
 
 local function Counter()
     local count = Variable.new(0)
@@ -134,9 +137,9 @@ local function Counter()
         },
         Widget.Button {
             label = 'Click to increment',
-            on_click_release = function() count:set(count:get() + 1) end,
+            on_clicked = function() count:set(count:get() + 1) end,
             -- or
-            -- on_click_release = function() count.value = count.value + 1 end,
+            -- on_clicked = function() count.value = count.value + 1 end,
         },
     }
 end
@@ -150,7 +153,7 @@ Here is an example of a battery percent label that binds the percentage property
 local astal = require('astal')
 local bind = astal.bind
 local Battery = astal.require('AstalBattery')
-local Widget = require('astal.gtk3.widget')
+local Widget = require('astal.gtk4.widget')
 
 local function BatteryPercentage()
     local bat = Battery.get_default()
@@ -167,7 +170,7 @@ You can also use a `Binding` for `child` and `children` properties.
 ```lua
 local astal = require('astal')
 local Variable = astal.Variable
-local Widget = require('astal.gtk3.widget')
+local Widget = require('astal.gtk4.widget')
 
 local child = Variable.new(Widget.Box())
 
