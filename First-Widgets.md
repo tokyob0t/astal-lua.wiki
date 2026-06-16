@@ -111,6 +111,7 @@ local function MyButton()
         on_notify_label = function(_, value) print("label changed:", value) end,
     }
 end
+```
 
 > [!NOTE]  
 > Keys prefixed with `on_` will connect to a `signal` of the widget. Refer to the [Gtk](https://docs.gtk.org/gtk4/class.Widget.html#signals) and [Astal](https://aylur.github.io/libastal/astal4/index.html) docs to have a full list of them.
@@ -178,6 +179,7 @@ return Widget.Box {
     bind(child),
 }
 ```
+
 ```lua
 local num = Variable.new(3)
 
