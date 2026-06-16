@@ -1,15 +1,17 @@
 ## CSS Basics
-Since the widget toolkit is **GTK3** theming is done with **CSS**.
+Since the widget toolkit is **Gtk+** theming is done with **CSS**.
 - [CSS tutorial](https://www.w3schools.com/css/)
-- [GTK CSS Overview wiki](https://docs.gtk.org/gtk3/css-overview.html)
-- [GTK CSS Properties Overview wiki](https://docs.gtk.org/gtk3/css-properties.html)
+- [GTK3 CSS Overview wiki](https://docs.gtk.org/gtk3/css-overview.html)
+- [GTK3 CSS Properties Overview wiki](https://docs.gtk.org/gtk3/css-properties.html)
+- [GTK4 CSS Overview wiki](https://docs.gtk.org/gtk4/css-overview.html)
+- [GTK4 CSS Properties Overview wiki](https://docs.gtk.org/gtk4/css-properties.html)
 
 > [!WARNING]
 > **GTK is not the web**  
 > While most features are implemented in GTK, you can't assume anything that works on the web will work with GTK.  
-> Refer to the [GTK docs](https://docs.gtk.org/gtk3/css-overview.html) to see what is available.  
+> Refer to the GTK docs to see what is available.  
 
-So far every widget you made used your default GTK3 theme. To make them more custom, you can apply stylesheets to them.
+So far every widget you made used your default GTK theme. To make them more custom, you can apply stylesheets to them.
 
 ## From file at startup 
 You can pass a path to a file or css as a string in `App:start`
@@ -36,8 +38,13 @@ App:start {
 
 ```lua
 Widget.Label {
-    css = 'color: blue; padding: 1em;',
     label = 'hello',
+    css = 'color: blue; padding: 1em; background-color: red;',
+    css = {
+        color = 'blue',
+        padding = '1em',
+        background_color = 'red',
+    },
 }
 ```
 
@@ -71,9 +78,13 @@ App:reset_css() -- reset if need
 
 If you are not sure about the widget hierarchy or any CSS selector, you can use the [GTK inspector](https://developer.gnome.org/documentation/tools/inspector.html)
 
+You can also open it by pressing <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd>.
+
 ```bash
 # to bring up the inspector run
 astal-lua request --inspector
+# or set the environment variable
+GTK_DEBUG=interactive lua app.lua
 ```
 
 ## Using SCSS 
