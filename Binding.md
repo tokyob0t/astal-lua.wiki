@@ -36,7 +36,7 @@ local settings = Gio.Settings {
     schema_id = 'org.gnome.desktop.interface',
 }
 
-local theme = bind(settings, 'color-scheme')
+local theme = bind(settings, 'color-scheme') -- 'prefer-dark' | 'prefer-light' | 'default'
 ```
 
 > [!NOTE]
