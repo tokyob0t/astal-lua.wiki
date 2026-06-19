@@ -39,7 +39,6 @@ local settings = Gio.Settings {
 local theme = bind(settings, 'color-scheme')
 ```
 
-The binding automatically subscribes to property notifications.
 > [!NOTE]
 > Values returned from `Gio.Settings` are automatically decoded from GVariant into native Lua types.
 
@@ -52,7 +51,6 @@ local icon_name = bind(network, 'wifi.icon-name')
 ```
 
 If any object in the chain changes, the binding will automatically re-evaluate.
-
 
 ## Getting values
 
@@ -120,7 +118,7 @@ Binding.derive({ bind(a), bind(b) }, function(x, y)
 end)
 ```
 
-## Binding constant values
+### Binding constant values
 
 Non-binding values are automatically converted into constant bindings when needed.
 
@@ -132,7 +130,7 @@ Here `10` is implicitly treated as a constant binding.
 
 This allows seamless mixing of reactive and static values.
 
-## Binding composition rules
+### Binding composition rules
 
 A Binding is always:
 
@@ -141,21 +139,11 @@ A Binding is always:
 * **composable** (can depend on other bindings)
 * **stateless** (derived bindings do not store values)
 
-## Special behavior notes
+### Special behavior notes
 
-### 1. No storage
-
-Bindings do not store state. Calling `:get()` always recomputes the value if needed.
-
-### 2. Multiple subscriptions
-
-Each subscription is independent. A binding can be observed by multiple consumers safely.
-
-### 3. Automatic coercion
-
-In operator expressions, non-bindings are automatically converted into constant bindings internally.
-
-## Derived binding implementation model
+- Bindings do not store state. Calling `:get()` always recomputes the value if needed.
+- Each subscription is independent. A binding can be observed by multiple consumers safely.
+- In operator expressions, non-bindings are automatically converted into constant bindings internally.
 
 Conceptually, a derived binding behaves like:
 
