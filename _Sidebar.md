@@ -36,7 +36,7 @@
   - [Subscribing to changes](./Binding#subscribing-to-changes)
   - [Transforming values](./Binding#transforming-values)
   - [Derived Bindings](./Binding#derived-bindings)
-  [Async/Await](./Async-Await)
+- [Async/Await](./Async-Await)
   - [Async](./Async-Await#async)
   - [Callback-style async function](./Async-Await#callback-style-async-function)
   - [Await](./Async-Await#await)
