@@ -34,5 +34,5 @@ sudo luarocks --lua-version=5.4 make
 ```
 
 > [!TIP]
-> It should be possible to use **GTK** with any version of **Lua** where **lgi** is available;
-> **personally, I highly recommend using LuaJIT, as it provides better performance and ffi support**
+> LGI is officially supported and can be used to interact with GTK from Lua. However, [LuaGObject](https://github.com/vtrlx/LuaGObject) is recommended, as it provides better
+> bindings and a more modern interface for working with GObject-based libraries such as Gtk-4.0 and Adw-1
