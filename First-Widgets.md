@@ -15,7 +15,7 @@ App:start {
 }
 ```  
 
-Then run `astal-lua` in the terminal, and that's it! Now you have an Astal instance running written in Lua.  
+Then run `luajit init.lua` in the terminal, and that's it! Now you have an Astal instance running written in Lua.  
 
 ## Root of every shell component: Window 
 
