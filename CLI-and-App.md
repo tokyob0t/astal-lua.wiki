@@ -17,7 +17,7 @@ local App = require('astal.gtk4.app')
 ###### init.lua
 ```lua
 App:start {
-    instance_name = 'my-instance', -- defaults to "astal"
+    instance_name = 'my-instance', -- defaults to "lua"
     main = function()
         -- setup anything
         -- instantiate widgets
