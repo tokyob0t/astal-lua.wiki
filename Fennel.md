@@ -73,8 +73,8 @@ One of Fennel's most powerful features is its [macro system](https://fennel-lang
 For example, you can define convenience macros for creating variables and polling values:
 
 ```fennel
-(macro defpoll [name value interval exec]
-  `(local ,name (let [v# (Variable.new ,value)]
+(macro defpoll [name initial-value interval exec]
+  `(local ,name (let [v# (Variable.new ,initial-value)]
                   (v#:poll ,interval ,exec))))
 ```
 ```fennel
