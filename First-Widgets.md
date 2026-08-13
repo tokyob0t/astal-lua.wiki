@@ -210,3 +210,33 @@ return Widget.Box {
 > - bindings of deeply nested arrays of widgets  
 > 
 > `nil` is the only value that is not rendered and anything not from this list will be coerced into a string and rendered as a label.
+
+
+
+## Custom Widgets: `For`  
+`For` is a custom widget for rendering dynamic childrens. It takes a Binding that produces a list of items and creates one widget for each item.
+
+Unlike binding the entire children property, For uses a key for each item to keep existing widgets alive when the collection changes. When an item is removed, its widget is destroyed; when a new item is added, its widget is created.
+
+###### widget/Bar/workspaces.lua
+```lua
+return function()
+    return Widget.Box {
+        Widget.For {
+            key = 'pid',
+            -- or
+            -- key = function(client)
+            --     return client.pid
+            -- end,
+            each = bind(hyprland, 'clients'),
+            render = function(client)
+                return Widget.Button {
+                    icon_name = client.initial_class,
+                }
+            end,
+        },
+    }
+end
+```
+`For` is a shorthand that takes a `Binding`, internally caches its values by key, and maps them to children.
+The result is itself a `Binding` containing the mapped children and their cache, allowing existing widgets to be reused instead of recreated.
