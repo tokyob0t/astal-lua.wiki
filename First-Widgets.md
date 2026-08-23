@@ -158,9 +158,12 @@ local Widget = require('astal.gtk4.widget')
 
 local function BatteryPercentage()
     local bat = Battery.get_default()
+    local percentage = bind(bat, 'percentage') * 100
 
     return Widget.Label {
-        label = bind(bat, 'percentage'):as(function(p) return string.format('%d%%', p * 100) end),
+        label = percentage:as(function(p)
+            return string.format('%.0f%%', p)
+        end),
     }
 end
 ```
@@ -186,14 +189,13 @@ local num = Variable.new(3)
 return Widget.Box {
     bind(num):as(function(n)
         local tbl = {}
+
         for i = 1, n do
-            table.insert(
-                tbl,
-                Widget.Button {
-                    label = tostring(i),
-                }
-            )
+            table.insert(tbl, Widget.Button {
+                label = tostring(i),
+            })
         end
+
         return tbl
     end),
 }
