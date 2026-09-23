@@ -36,7 +36,8 @@ local settings = Gio.Settings {
     schema_id = 'org.gnome.desktop.interface',
 }
 
-local theme = bind(settings, 'color-scheme') -- 'prefer-dark' | 'prefer-light' | 'default'
+---@type AstalLua.Binding<'prefer-dark' | 'prefer-light' | 'default'>
+local theme = bind(settings, 'color-scheme')
 ```
 
 > [!NOTE]
