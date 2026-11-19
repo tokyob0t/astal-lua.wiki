@@ -36,7 +36,7 @@ cd astal-lua
 4. Build:
 
 ```bash
-luarocks --lua-version=5.4 make
+luarocks make
 ```
 
 > [!TIP]
