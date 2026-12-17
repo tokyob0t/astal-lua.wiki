@@ -92,13 +92,13 @@ end
 > local fn = await(function() return async_fn() end)
 >
 > local example = async(function()
->     local result = fn() -- ❌ Don't do this
+>     local result = fn() -- Don't do this
 > end)
 > ```
 > Instead, call the original async function directly:
 > ```lua
 > local example = async(function()
->     local result = async_fn() -- ✅ Correct
+>     local result = async_fn() -- Correct
 > end)
 > ```
   
